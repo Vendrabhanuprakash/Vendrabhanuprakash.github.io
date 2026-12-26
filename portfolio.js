@@ -42,10 +42,13 @@ for (const filter of filters) {
   });
 }
 
+const wiredDialogs = new Set();
 for (const opener of document.querySelectorAll("[data-dialog]")) {
   const dialog = document.getElementById(opener.dataset.dialog);
   opener.addEventListener("click", () => dialog.showModal());
 
+  if (wiredDialogs.has(dialog)) continue;
+  wiredDialogs.add(dialog);
   // A click starting and ending on the backdrop dismisses the panel.
   let startedOnBackdrop = false;
   dialog.addEventListener("pointerdown", (event) => {
